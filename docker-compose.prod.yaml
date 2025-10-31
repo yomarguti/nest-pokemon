@@ -1,0 +1,26 @@
+version: '3'
+services:
+  pokedexapp:
+    depends_on:
+      - db
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pokedex-docker
+    container_name: pokedexapp
+    restart: always
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - MONGODB=${MONGODB}
+      - PORT=${PORT}
+  db:
+    image: mongo:5
+    restart: always
+    container_name: mongo-poke
+    ports:
+      - 27017:27017
+    environment:
+      - MONGODB_DATABASE=nest-pokemon
+    volumes:
+      - ./mongo:/data/db

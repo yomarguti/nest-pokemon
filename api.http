@@ -1,0 +1,39 @@
+#### Car Dealership API
+
+### Variables
+@hostname = localhost
+@port = 3000
+@host = {{hostname}}:{{port}}
+@baseUrl = http://{{host}}
+
+### Endpoints
+
+### Get All Pokemon
+GET {{baseUrl}}/api/pokemon?limit=10&offset=2
+
+### Get Pokemon by ID
+GET {{baseUrl}}/api/pokemon/ch
+
+### Create a New Pokemon
+POST {{baseUrl}}/api/pokemon
+Content-Type: application/json
+
+{
+  "name": "Charizard",
+  "number": 4
+}
+
+### Update a Pokemon
+PATCH {{baseUrl}}/api/pokemon/3
+Content-Type: application/json
+
+{
+  "name": "pikachu"
+}
+
+### Delete a Pokemon
+DELETE {{baseUrl}}/api/pokemon/10
+
+
+#### Seed Resources
+POST {{baseUrl}}/api/seed
